@@ -19,8 +19,80 @@
   }
 }
 
+/* Also allow class-based dark mode controlled by ThemeToggle */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Subtle animations for add/remove/hover */
+.fade-enter {
+  opacity: 0.01;
+}
+.fade-enter-active {
+  opacity: 1;
+  transition: opacity 150ms ease-in;
+}
+.fade-exit {
+  opacity: 1;
+}
+.fade-exit-active {
+  opacity: 0.01;
+  transition: opacity 150ms ease-out;
+}
+
+/* Global design tokens for surfaces, borders and buttons */
+:root {
+  --surface: #ffffff;
+  --border: #e5e7eb; /* zinc-200 */;
+  --muted: #71717a;  /* zinc-500 */
+  --btn-bg: #000000;
+  --btn-fg: #ffffff;
+  --danger: #dc2626; /* red-600 */
+  
+}
+
+.dark {
+  --surface: #0b0b0c;
+  --border:  #e4e4e7; /* zinc-800 */
+  --muted:  #a1a1aa;  /* zinc-400 */
+  --btn-bg: #e5e7eb;
+  --btn-fg: #0a0a0a;
+  --danger: #f87171; /* red-400 */
+}
+
+/* Utility classes powered by vars so theme toggle works automatically */
+
+.drag-icon {
+  filter: none;
+}
+
+.dark .drag-icon {
+  filter: invert(1);
+}
+.surface {
+  background: var(--surface);
+}
+
+.bordered {
+  border: 1px solid var(--border);
+}
+
+.muted-text {
+  color: var(--muted);
+}
+
+.btn {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+
+.btn-danger {
+  color: var(--danger);
 }
