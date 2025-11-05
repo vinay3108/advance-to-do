@@ -1,11 +1,8 @@
-"use client";
-
-import dynamic from "next/dynamic";
 import { TaskProvider } from "./context/TaskContext";
 import { TaskForm } from "./components/TaskForm";
 import { FilterBar } from "./components/FilterBar";
 import { ThemeToggle } from "./components/ThemeToggle";
-const TaskList = dynamic(() => import("./components/TaskList"), { ssr: false });
+import {TaskList} from './components/TaskList';
 
 export default function Home() {
   return (

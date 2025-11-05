@@ -20,7 +20,6 @@ export function useLocalStorage(key, initialValue) {
   useEffect(() => {
     if (!hasMountedRef.current) return;
     try {
-      console.log('object')
       window.localStorage.setItem(key, JSON.stringify(value));
     } catch {
     }
